@@ -33,7 +33,8 @@ const Navbar = () => {
   };
 
   const isActiveLink = (path) => {
-    return location.pathname === path;
+    // Trip pages (/blog/:id) keep the Blog entry highlighted.
+    return location.pathname === path || (path === '/blog' && location.pathname.startsWith('/blog/'));
   };
 
   const navLinks = [
@@ -43,6 +44,7 @@ const Navbar = () => {
     { path: '/experience', label: 'Experience' },
     { path: '/publications', label: 'Publications' },
     { path: '/awards', label: 'Awards' },
+    { path: '/blog', label: 'Blog' },
     { path: '/contact', label: 'Contact' },
   ];
 

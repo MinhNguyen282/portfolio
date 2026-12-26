@@ -19,6 +19,8 @@ const ProjectDetails = React.lazy(() => import('./components/ProjectDetailsNew')
 const CV = React.lazy(() => import('./components/CV'));
 const Experience = React.lazy(() => import('./components/Experience'));
 const Publications = React.lazy(() => import('./components/Publications'));
+const Blog = React.lazy(() => import('./components/Blog'));
+const TripDetails = React.lazy(() => import('./components/TripDetails'));
 
 // Loading component for Suspense fallback
 const LoadingSpinner = () => (
@@ -60,6 +62,8 @@ function App() {
                     <Route path="/contact" element={<Contact />} />
                     <Route path="/experience" element={<Experience />} />
                     <Route path="/publications" element={<Publications />} />
+                    <Route path="/blog" element={<Blog />} />
+                    <Route path="/blog/:id" element={<TripDetails />} />
                     <Route path="/cv" element={<CV />} />
                   </Routes>
                 </Suspense>

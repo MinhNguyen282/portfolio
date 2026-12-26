@@ -42,6 +42,7 @@ Portfolio content is static and defined in `src/data/`:
 - `skills.js` - Skills grouped by category
 - `awards.js` - Achievements and awards
 - `publications.js` - Academic publications and research papers
+- `trips.js` - Travel blog at `/blog` (Vietnamese). Steps for adding a trip are in the file header; photos go through `scripts/trip-photos.py`, never straight into `public/` (it strips GPS data). Add the new URL to `public/sitemap.xml`
 
 Components consume this data via the `useData()` hook from DataContext. To add new portfolio content, edit the corresponding file in `src/data/` - no database or CMS is used.
 

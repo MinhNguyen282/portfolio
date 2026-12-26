@@ -10,6 +10,7 @@ const Footer = () => {
     { path: '/experience', label: 'Experience' },
     { path: '/awards', label: 'Awards' },
     { path: '/publications', label: 'Publications' },
+    { path: '/blog', label: 'Blog' },
     { path: '/contact', label: 'Contact' },
   ];
 
