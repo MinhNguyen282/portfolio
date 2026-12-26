@@ -4,6 +4,7 @@ import { awards } from '../data/awards';
 import { skills } from '../data/skills';
 import { experience } from '../data/experience';
 import { publications } from '../data/publications';
+import { trips } from '../data/trips';
 
 const DataContext = createContext();
 
@@ -23,6 +24,7 @@ export const DataProvider = ({ children }) => {
     skills,
     experience,
     publications,
+    trips,
   };
 
   return (

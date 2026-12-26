@@ -82,6 +82,7 @@ All content lives in `src/data/`. Edit the relevant file, then redeploy.
 | `src/data/skills.js` | Skills grouped by category |
 | `src/data/awards.js` | Achievements and awards |
 | `src/data/publications.js` | Papers and research |
+| `src/data/trips.js` | Travel blog at `/blog`; steps are in the file header |
 
 Adding a project image: put the original in `assets/originals/`, generate
 variants, then reference `image` (and optionally `imageWebpSrcSet`) in
@@ -96,8 +97,12 @@ The blog and its Strapi CMS were decommissioned. Removed on the VPS:
 - pm2 process `strapi-blog`, `/opt/strapi-blog`, Postgres DB `strapi_blog`
 - the `admin.nhhminh.dev` vhost
 
-Caddy 301-redirects `/blog` and `/blog/*` to `/` so previously indexed URLs do
-not land on a blank SPA shell. **The `admin.nhhminh.dev` DNS record still
+Caddy was then set to 301-redirect `/blog` and `/blog/*` to `/`. **That redirect
+must be removed from `/etc/caddy/Caddyfile`**: `/blog` is now the static travel
+blog (`src/data/trips.js`), and while the redirect exists, opening or refreshing
+a trip URL lands on the homepage. Validate and reload Caddy after removing it.
+
+**The `admin.nhhminh.dev` DNS record still
 points at this VPS and should be deleted** — it currently resolves to a host
 that no longer serves it.
 
